@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root {
+  color-scheme: dark;
+  --veil-bg: #07080b;
+  --veil-surface: rgba(12, 13, 18, 0.82);
+  --veil-surface-strong: rgba(15, 16, 22, 0.94);
+  --veil-border: rgba(255, 255, 255, 0.11);
+  --veil-border-strong: rgba(255, 255, 255, 0.22);
+  --veil-text: #f4f4f5;
+  --veil-muted: #a1a1aa;
+  --target-size: 32px;
+  accent-color: #e4e4e7;
+  scrollbar-color: #52525b #14151a;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--veil-bg);
+  color: var(--veil-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Dark-mode CSS filter applied strictly to the map canvas ONLY when needed (e.g. raster/positron fallback) */
+.veil-map-invert .maplibregl-canvas {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(96%) saturate(25%);
+}
+
+/* Keep MapLibre attribution unobtrusive & monochrome */
+.maplibregl-ctrl-attrib {
+  background: rgba(7, 8, 11, 0.65) !important;
+  color: rgba(212, 212, 216, 0.65) !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(8px);
+}
+.maplibregl-ctrl-attrib a {
+  color: rgba(228, 228, 231, 0.8) !important;
+}
+.maplibregl-ctrl-bottom-right {
+  bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  right: 8px;
+}
+@media (min-width: 768px) {
+  .maplibregl-ctrl-bottom-right {
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+/* Native <dialog> best practices (Modern Web Guidance) */
+dialog.veil-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--veil-border);
+  border-radius: 1.25rem;
+  background: var(--veil-surface-strong);
+  color: var(--veil-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(20px);
+  max-width: min(560px, calc(100vw - 24px));
+  max-height: min(88dvh, calc(100dvh - 32px));
+  width: 100%;
+  overflow: hidden;
+}
+
+dialog.veil-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.veil-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.veil-dialog::backdrop {
+  background: rgba(3, 4, 7, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native accessible range slider (Modern Web Guidance) */
+input[type="range"].veil-slider {
+  --slider-track-size: 0.3125rem;
+  --slider-thumb-size: 1.05rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: rgba(255, 255, 255, 0.16);
+  --slider-fill-color: #f4f4f5;
+  --slider-thumb-color: #ffffff;
+  --slider-direction: to right;
+  --attr-min: 0;
+  --attr-max: 92;
+  --control-value: 58;
+  --slider-progress: calc(
+    (var(--control-value) - var(--attr-min)) /
+    (var(--attr-max) - var(--attr-min)) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+@supports (opacity: progress(1, 0, 100)) {
+  input[type="range"].veil-slider {
+    --slider-progress: calc(
+      progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+    );
+  }
+}
+
+input[type="range"].veil-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+input[type="range"].veil-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #09090b;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+input[type="range"].veil-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type="range"].veil-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"].veil-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #09090b;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+input[type="range"].veil-slider:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Safe-area utilities */
+.veil-safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+.veil-safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Pulsing user location marker */
+@keyframes veil-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.7;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.veil-user-dot-pulse {
+  animation: veil-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Glassmorphic monochrome panels */
+.veil-glass {
+  background: var(--veil-surface);
+  border: 1px solid var(--veil-border);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+}
+
+/* Custom thin scrollbars inside modals/drawers */
+@supports not (scrollbar-color: auto) {
+  .veil-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .veil-scroll::-webkit-scrollbar-thumb {
+    background: #52525b;
+    border-radius: 999px;
+  }
+  .veil-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

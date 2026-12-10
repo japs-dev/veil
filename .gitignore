@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+coverage
+android/.gradle
+android/app/build
+android/build
+android/local.properties
+android/.idea
+*.jks
+*.keystore
